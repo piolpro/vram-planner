@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vram-planner"
+version = "0.1.0"
+description = "Estimate local LLM VRAM requirements across quantizations, context lengths and hardware budgets."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "piolpro"}]
+
+[project.scripts]
+vram-planner = "vram_planner.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
