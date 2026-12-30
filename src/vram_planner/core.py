@@ -26,11 +26,13 @@ def estimate(params_billion, bits_per_weight, context, gpu_memory_gib, layers=32
     }
 
 
-def compare_quants(params_billion, context, gpu_memory_gib, layers=32, kv_heads=8, head_dim=128):
+def compare_quants(params_billion, context, gpu_memory_gib, layers=32, kv_heads=8, head_dim=128,
+                   batch=1, runtime_overhead_gib=1.0):
     return [{
         "quantization": name,
         "bits_per_weight": bits,
-        **estimate(params_billion, bits, context, gpu_memory_gib, layers, kv_heads, head_dim),
+        **estimate(params_billion, bits, context, gpu_memory_gib, layers, kv_heads, head_dim,
+                   batch=batch, runtime_overhead_gib=runtime_overhead_gib),
     } for name, bits in QUANTS.items()]
 
 
