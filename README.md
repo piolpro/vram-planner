@@ -35,6 +35,14 @@ vram-planner estimate --params 8 --bits 4.5 --context 32768 --gpu-memory 16
 vram-planner compare --params 8 --context 32768 --gpu-memory 16
 ```
 
+To plan for several concurrent sequences, pass `--batch` to either subcommand. Each sequence uses its own KV cache; model weights are counted once. Use `--runtime-overhead` for the additional runtime allocation in GiB. Defaults are one sequence and 1 GiB.
+
+```bash
+vram-planner compare --params 8 --gpu-memory 16 --context 32768 --batch 4 --runtime-overhead 1.5
+```
+
+These are estimates, not measured allocations. Supply the layer count, KV head count and head dimension of your model for a useful comparison.
+
 ## Test
 
 ```bash
